@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: api-produtos-remaster
+
+server:
+  port: 8081

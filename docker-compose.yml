@@ -1,0 +1,40 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: apiprodutos-remaster-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: bd_apiprodutos
+      POSTGRES_USER: vidu
+      POSTGRES_PASSWORD: Vidu2026
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data_apiprodutos:/var/lib/postgresql/data
+    networks:
+      - apiprodutos-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: apiprodutos-pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@email.com
+      PGADMIN_DEFAULT_PASSWORD: Vidu2026
+    ports:
+      - "5051:80"
+    volumes:
+      - pgadmin_data_apiprodutos:/var/lib/pgadmin
+    networks:
+      - apiprodutos-network
+    depends_on:
+      - postgres
+
+networks:
+  apiprodutos-network:
+    driver: bridge
+
+volumes:
+  postgres_data_apiprodutos:
+  pgadmin_data_apiprodutos:
