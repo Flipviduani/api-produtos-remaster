@@ -5,7 +5,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-public class Produtos {
+public class Produto {
     private Integer id;
     private String nome;
     private String descricao;
