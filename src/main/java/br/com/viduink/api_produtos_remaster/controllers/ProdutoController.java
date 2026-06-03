@@ -44,12 +44,12 @@ public class ProdutoController {
     }
 
     @GetMapping("listar")
-    public List<Produto> listar(String nome) {
+    public List<ProdutoResponseDto> listar(String nome) {
         try {
             //Instanciando o repositório
             var repository = new ProdutoRepository();
             //Executando e retornando a lista de produtos no banco
-            return repository.obterPorNome(nome);
+            var lista = repository.obterPorNome(nome);
 
             //Copiando os registros obtidos do banco para uma lista de ProdutoResponseDto
             return lista.stream()
