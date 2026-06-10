@@ -27,7 +27,7 @@ public class ProdutoController {
             var repository = new ProdutoRepository();
             repository.inserir(produto);
 
-            return ResponseEntity.status(201).body("Produto cadastrado com sucesso");
+            return ResponseEntity.status(201).body("Produto cadastrado com sucesso!");
         } catch (Exception e) {
             return ResponseEntity.status(500).body("Erro: " + e.getMessage());
         }
@@ -59,7 +59,7 @@ public class ProdutoController {
 
     }
 
-    @DeleteMapping("excluir")
+    @DeleteMapping("excluir/{id}")
     public ResponseEntity<String> excluir(@PathVariable Integer id) {
         try {
             var repository = new ProdutoRepository();
